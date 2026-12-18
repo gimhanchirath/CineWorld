@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b13">
+  <meta name="description" content="Discover movies, explore posters, ratings and film details with CineWorld.">
+  <title>CineWorld — Discover Movies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">C</span><span>CINE<span class="accent">WORLD</span></span></a>
+  <nav><a class="active" href="#home">Home</a><a href="#popular">Popular</a><a href="#upcoming">Upcoming</a></nav>
+  <div class="header-actions">
+    <button class="icon-btn" id="settingsBtn" aria-label="TMDB settings" title="API settings">⚙</button>
+    <a class="github-link" href="https://github.com/gimhanchirath/CineWorld" target="_blank" rel="noreferrer">GitHub ↗</a>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="hero-content">
+      <p class="eyebrow"><span class="live-dot"></span> YOUR MOVIE UNIVERSE</p>
+      <h1>Find your next<br><span class="gradient-text">favorite movie.</span></h1>
+      <p class="hero-copy">Explore trending films, discover hidden gems and find the stories worth watching.</p>
+      <form class="search" id="searchForm">
+        <span>⌕</span><input id="searchInput" type="search" placeholder="Search movies..." autocomplete="off" aria-label="Search movies">
+        <button type="submit">Search</button>
+      </form>
+      <p class="search-hint">Search by movie title</p>
+    </div>
+    <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-clapper">▶</div><span class="spark spark-a">✦</span><span class="spark spark-b">✧</span></div>
+  </section>
+
+  <section class="section" id="popular">
+    <div class="section-heading"><div><p class="eyebrow">WHAT'S HOT</p><h2 id="resultsTitle">Trending Movies</h2></div><span class="section-note" id="resultsNote">Popular right now</span></div>
+    <div id="movieGrid" class="movie-grid"><div class="loading">Add your TMDB API key using ⚙ to load movies.</div></div>
+  </section>
+
+  <section class="section upcoming-section" id="upcoming">
+    <div class="section-heading"><div><p class="eyebrow">COMING SOON</p><h2>Upcoming Movies</h2></div></div>
+    <div id="upcomingGrid" class="movie-grid compact-grid"><div class="loading">Upcoming movies will appear here.</div></div>
+  </section>
+</main>
+
+<footer>
+  <a class="brand footer-brand" href="#"><span class="brand-mark">C</span><span>CINE<span class="accent">WORLD</span></span></a>
+  <p>Movie information powered by TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+  <span>© <span id="year"></span> CineWorld</span>
+</footer>
+
+<dialog id="settingsDialog" class="modal settings-modal">
+  <form method="dialog" class="modal-close-row"><button class="close-btn" aria-label="Close">×</button></form>
+  <p class="eyebrow">CONNECT YOUR DATA</p><h2>TMDB API Settings</h2>
+  <p class="modal-description">Enter your TMDB API Key (v3 auth). It is saved only in this browser.</p>
+  <label for="apiKeyInput">TMDB API Key</label>
+  <input id="apiKeyInput" class="api-input" type="password" placeholder="Paste your API key here" autocomplete="off">
+  <div class="settings-actions"><button id="saveKeyBtn" class="primary-btn" type="button">Save & Load Movies</button><button id="clearKeyBtn" class="secondary-btn" type="button">Clear</button></div>
+  <p class="security-note">Security note: a key used by a public browser website can be inspected by visitors. For a production website, use a secure backend proxy and follow TMDB API terms. Never commit a private key to GitHub.</p>
+  <p id="settingsStatus" class="status-message" aria-live="polite"></p>
+</dialog>
+
+<dialog id="movieDialog" class="modal movie-modal">
+  <div id="movieDetails"></div>
+  <form method="dialog" class="details-close"><button class="close-btn" aria-label="Close">×</button></form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
